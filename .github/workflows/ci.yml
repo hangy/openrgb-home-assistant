@@ -44,10 +44,10 @@ jobs:
 
   windows-dll:
     name: Windows plugin DLL
-    # Pin the image instead of windows-latest. windows-2025 ships Visual
+    # Pin the image instead of windows-latest. windows-2022 ships Visual
     # Studio 2022, matching Qt 6.8.3's msvc2022_64 build and the CMake
     # "Visual Studio 17 2022" generator below.
-    runs-on: windows-2025
+    runs-on: windows-2022
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -73,6 +73,14 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
+
+      - name: Verify Visual Studio 2022 toolchain
+        shell: pwsh
+        run: |
+          if (-not $env:VisualStudioVersion.StartsWith("17.")) {
+            throw "Expected Visual Studio 2022 (17.x), found $env:VisualStudioVersion at $env:VSINSTALLDIR"
+          }
+          Write-Host "Using Visual Studio $env:VisualStudioVersion at $env:VSINSTALLDIR"
 
       - name: Build Rust static library
         run: cargo build -p ha-ffi --release --target x86_64-pc-windows-msvc

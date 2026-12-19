@@ -67,7 +67,7 @@ OpenRGB (Windows)
 | OpenRGB | commit `81bbe18a84c2e507006f19dd252e397e40a56bfe` (`release_1.0`) |
 | OpenRGB Plugin API | version 5 |
 | Qt (Windows release build) | 6.8.3, `win64_msvc2022_64` |
-| Windows CI runner | `windows-2025` (Visual Studio 2022) |
+| Windows CI runner | `windows-2022` (Visual Studio 2022) |
 | Rust | 1.100.1 (`rust-toolchain.toml`) |
 | MSVC | Visual Studio 2022 x64 |
 
