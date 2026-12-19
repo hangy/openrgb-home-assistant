@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Install Rust toolchain from rust-toolchain.toml
         run: |
@@ -50,7 +50,7 @@ jobs:
     runs-on: windows-2022
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Verify pinned OpenRGB SDK and Plugin API version
         shell: bash
@@ -70,7 +70,7 @@ jobs:
           python -m aqt install-qt windows desktop $env:QT_VERSION $env:QT_ARCH -O C:\Qt
 
       - name: Configure MSVC environment
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: ilammy/msvc-dev-cmd@v1.13.0
         with:
           arch: x64
 
@@ -103,7 +103,7 @@ jobs:
           $dlls | Select-Object FullName, Length
 
       - name: Upload plugin DLL
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: HomeAssistantOpenRGBPlugin-windows-x64
           path: shim/build/out/**/*.dll
