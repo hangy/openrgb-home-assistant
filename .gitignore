@@ -1,0 +1,5 @@
+/target/
+/shim/build/
+/shim/out/
+*.user
+.DS_Store
