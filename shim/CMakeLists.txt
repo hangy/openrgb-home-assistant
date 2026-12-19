@@ -65,6 +65,7 @@ if(WIN32)
         advapi32
         bcrypt
         ntdll
+        synchronization
         crypt32
         secur32
         ole32
