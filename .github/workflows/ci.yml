@@ -18,9 +18,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install pinned Rust toolchain
+      - name: Install Rust toolchain from rust-toolchain.toml
         run: |
-          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup toolchain install --profile minimal --component rustfmt --component clippy
           rustup show active-toolchain
 
       - name: Verify pinned OpenRGB SDK and Plugin API version
@@ -53,11 +53,12 @@ jobs:
         shell: bash
         run: ./scripts/check-openrgb-sdk.sh
 
-      - name: Install pinned Rust toolchain and MSVC target
+      - name: Install Rust toolchain from rust-toolchain.toml and MSVC target
         shell: bash
         run: |
-          rustup toolchain install 1.100.1 --profile minimal
-          rustup target add x86_64-pc-windows-msvc --toolchain 1.100.1
+          rustup toolchain install --profile minimal
+          rustup target add x86_64-pc-windows-msvc
+          rustup show active-toolchain
 
       - name: Install Qt ${{ env.QT_VERSION }} with aqtinstall
         shell: pwsh
