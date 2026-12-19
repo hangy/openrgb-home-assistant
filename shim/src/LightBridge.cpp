@@ -86,9 +86,10 @@ void LightBridge::ApplyHomeAssistantState(const nlohmann::json& light)
             static_cast<unsigned int>(brightness));
     }
 
-    // Notify OpenRGB's own views/SDK clients. This does not invoke the device
-    // update callbacks, so it cannot create a feedback loop back to HA.
-    rgb_controller->SignalUpdate(RGBCONTROLLER_UPDATE_REASON_UPDATELEDS);
+    // Notify OpenRGB's own views/SDK clients. UPDATEMODE refreshes both the
+    // colour buffer and the brightness controls. This does not invoke the
+    // device update callbacks, so it cannot create a feedback loop back to HA.
+    rgb_controller->SignalUpdate(RGBCONTROLLER_UPDATE_REASON_UPDATEMODE);
 }
 
 void LightBridge::PushCurrentState()
