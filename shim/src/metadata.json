@@ -1,0 +1,9 @@
+{
+    "IID": "org.openrgb.OpenRGBPluginInterface",
+    "OpenRGBPluginAPIVersion": 5,
+    "Id": "OpenRGB-HomeAssistantLights",
+    "Name": "Home Assistant Lights",
+    "VersionStr": "0.1.0",
+    "Url": "https://www.home-assistant.io/",
+    "Commit": "development"
+}
