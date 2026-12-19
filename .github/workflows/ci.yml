@@ -44,7 +44,10 @@ jobs:
 
   windows-dll:
     name: Windows plugin DLL
-    runs-on: windows-latest
+    # Pin the image instead of windows-latest. windows-2025 ships Visual
+    # Studio 2022, matching Qt 6.8.3's msvc2022_64 build and the CMake
+    # "Visual Studio 17 2022" generator below.
+    runs-on: windows-2025
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
