@@ -248,14 +248,11 @@ async fn session(
 
     let subscribe_id = 1_u64;
     writer
-        .send(Message::Text(
-            json!({
-                "id": subscribe_id,
-                "type": "subscribe_events",
-                "event_type": "state_changed"
-            })
-            .to_string(),
-        ))
+        .send(json_message(json!({
+            "id": subscribe_id,
+            "type": "subscribe_events",
+            "event_type": "state_changed"
+        })))
         .await?;
 
     let mut next_id = subscribe_id + 1;
@@ -327,8 +324,8 @@ async fn authenticate(
     }
 
     writer
-        .send(Message::Text(
-            json!({ "type": "auth", "access_token": token }).to_string(),
+        .send(json_message(
+            json!({ "type": "auth", "access_token": token }),
         ))
         .await?;
 
@@ -387,17 +384,18 @@ async fn send_turn_on(
     }
 
     writer
-        .send(Message::Text(
-            json!({
-                "id": id,
-                "type": "call_service",
-                "domain": "light",
-                "service": "turn_on",
-                "service_data": attributes
-            })
-            .to_string(),
-        ))
+        .send(json_message(json!({
+            "id": id,
+            "type": "call_service",
+            "domain": "light",
+            "service": "turn_on",
+            "service_data": attributes
+        })))
         .await?;
 
     Ok(())
+}
+
+fn json_message(value: Value) -> Message {
+    Message::Text(value.to_string().into())
 }
